@@ -1,5 +1,10 @@
 export type Filme = {
   id: string
+  /**
+   * Define a sala e os horários. Nunca muda nem é reaproveitado, senão ingressos já comprados deixam de valer.
+   * O resto da divisão por 8 (número de salas) não pode se repetir entre filmes em cartaz.
+   */
+  numero: number
   titulo: string
   /** A palavra gigante do catálogo. */
   curto: string
@@ -22,6 +27,7 @@ export type Filme = {
 export const FILMES: Filme[] = [
   {
     id: 'duna-parte-2',
+    numero: 0,
     titulo: 'Duna: Parte 2',
     curto: 'Duna',
     ano: 2024,
@@ -38,6 +44,7 @@ export const FILMES: Filme[] = [
   },
   {
     id: 'blade-runner-2049',
+    numero: 1,
     titulo: 'Blade Runner 2049',
     curto: 'Blade Runner',
     ano: 2017,
@@ -54,6 +61,7 @@ export const FILMES: Filme[] = [
   },
   {
     id: 'mad-max-estrada-da-furia',
+    numero: 2,
     titulo: 'Mad Max: Estrada da Fúria',
     curto: 'Mad Max',
     ano: 2015,
@@ -70,6 +78,7 @@ export const FILMES: Filme[] = [
   },
   {
     id: 'la-la-land',
+    numero: 3,
     titulo: 'La La Land: Cantando Estações',
     curto: 'La La Land',
     ano: 2016,
@@ -86,6 +95,7 @@ export const FILMES: Filme[] = [
   },
   {
     id: 'homem-aranha-atraves-do-aranhaverso',
+    numero: 4,
     titulo: 'Homem-Aranha: Através do Aranhaverso',
     curto: 'Aranhaverso',
     ano: 2023,
@@ -102,6 +112,7 @@ export const FILMES: Filme[] = [
   },
   {
     id: 'ainda-estou-aqui',
+    numero: 5,
     titulo: 'Ainda Estou Aqui',
     curto: 'Ainda Estou Aqui',
     ano: 2024,
@@ -118,7 +129,7 @@ export const FILMES: Filme[] = [
   },
 ]
 
-export const posterDoFilme = (filme: Filme) => `posteres/${filme.id}.jpg`
+export const posterDoFilme = (filme: Filme) => `posteres/${filme.id}.webp`
 
 export const imagemDoFilme = (filme: Filme) => `https://i.ytimg.com/vi/${filme.capa}.jpg`
 

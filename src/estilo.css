@@ -1163,6 +1163,7 @@ h2 {
 /* Cópia do pôster que volta da tela cheia para a tira. */
 .em-percurso {
   position: fixed;
+  pointer-events: none;
   z-index: 5;
 }
 

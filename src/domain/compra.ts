@@ -31,15 +31,27 @@ function ehPedido(x: unknown): x is Pedido {
     !!sessao &&
     typeof p!.codigo === 'string' &&
     typeof p!.total === 'number' &&
+    (p!.pagamento === 'pix' || p!.pagamento === 'cartao') &&
     Array.isArray(p!.itens) &&
+    p!.itens.length > 0 &&
     p!.itens.every((i) => typeof i?.poltrona === 'string' && !!acharPoltrona(sessao.sala, i.poltrona))
   )
 }
 
+/** Tudo o que está salvo, inclusive pedidos de filmes que saíram de cartaz. Lança erro se o navegador bloquear. */
+function lerSalvos(): unknown[] {
+  const texto = localStorage.getItem(CHAVE) ?? '[]'
+  try {
+    const dados: unknown = JSON.parse(texto)
+    return Array.isArray(dados) ? dados : []
+  } catch {
+    return []
+  }
+}
+
 export function lerPedidos(): Pedido[] {
   try {
-    const dados: unknown = JSON.parse(localStorage.getItem(CHAVE) ?? '[]')
-    return Array.isArray(dados) ? dados.filter(ehPedido) : []
+    return lerSalvos().filter(ehPedido)
   } catch {
     return []
   }
@@ -62,12 +74,12 @@ export function poltronasOcupadas(sessao: Sessao): Set<string> {
   const ocupadas = new Set<string>()
   for (const p of sessao.sala.poltronas) {
     const chance = p.tipo === 'cadeirante' ? 0.2 : lotacao
-    // O acompanhante só aparece ocupado se o espaço ligado a ele também estiver.
-    const parOcupado = !p.par || sorteioFixo(`${sessao.id}/${p.par}`) < 0.2
-    if (parOcupado && sorteioFixo(`${sessao.id}/${p.id}`) < chance) ocupadas.add(p.id)
+    if (!p.par && sorteioFixo(`${sessao.id}/${p.id}`) < chance) ocupadas.add(p.id)
   }
   for (const pedido of lerPedidos())
     if (pedido.sessaoId === sessao.id) for (const item of pedido.itens) ocupadas.add(item.poltrona)
+  // O acompanhante só é vendido junto com o espaço: se um está ocupado, o outro não pode mais ser comprado.
+  for (const p of sessao.sala.poltronas) if (p.par && ocupadas.has(p.par)) ocupadas.add(p.id)
   return ocupadas
 }
 
@@ -125,7 +137,7 @@ export function comprar(
   const pedido: Pedido = { codigo, sessaoId: sessao.id, itens, pagamento, total }
 
   try {
-    localStorage.setItem(CHAVE, JSON.stringify([...lerPedidos(), pedido]))
+    localStorage.setItem(CHAVE, JSON.stringify([...lerSalvos(), pedido]))
   } catch {
     return { erro: 'O navegador não permitiu salvar o ingresso. Libere o armazenamento deste site e tente de novo.' }
   }

@@ -24,7 +24,9 @@ export function Poltronas({ sessao, daUrl }: { sessao: Sessao; daUrl: string[] }
   const { sala, filme } = sessao
   const [ocupadas] = useState(() => poltronasOcupadas(sessao))
   const [selecao, setSelecao] = useState(() => validarSelecao(daUrl, sala, ocupadas))
-  const [suporta3D] = useState(temWebGL)
+  const [temGL] = useState(temWebGL)
+  const [falhou3D, setFalhou3D] = useState(false)
+  const suporta3D = temGL && !falhou3D
   // Em tela estreita as poltronas 3D ficam pequenas para o dedo: começa no mapa, e o olho leva à visão em 3D.
   const [em3D, setEm3D] = useState(() => suporta3D && !matchMedia('(max-width: 760px)').matches)
   const [visao, setVisao] = useState<string | null>(null)
@@ -40,6 +42,11 @@ export function Poltronas({ sessao, daUrl }: { sessao: Sessao; daUrl: string[] }
     else if (visao && !r.selecao.includes(visao)) setVisao(null)
     // Mantém a escolha ao voltar ou recarregar, sem criar uma entrada no histórico a cada clique.
     history.replaceState(null, '', enderecoSessao(sessao.id, 'poltronas', r.selecao))
+  }
+
+  function apontar(poltrona: Poltrona | null) {
+    if (poltrona && poltrona.id !== apontada?.id) setAviso('')
+    setApontada(poltrona)
   }
 
   const lista = useRef<HTMLUListElement>(null)
@@ -59,7 +66,7 @@ export function Poltronas({ sessao, daUrl }: { sessao: Sessao; daUrl: string[] }
       selecao={selecao}
       descrever={descrever}
       onEscolher={escolher}
-      onApontar={setApontada}
+      onApontar={apontar}
     />
   )
   const escolhidas = selecao.map((id) => acharPoltrona(sala, id)!)
@@ -96,11 +103,22 @@ export function Poltronas({ sessao, daUrl }: { sessao: Sessao; daUrl: string[] }
             </button>
           </div>
         )}
+        {falhou3D && (
+          <p className="falhou-3d" role="alert">
+            A sala 3D não carregou. Recarregue a página para tentar de novo.
+          </p>
+        )}
       </header>
 
       <div className="palco">
         {em3D ? (
-          <ErroViraReserva reserva={mapa}>
+          <ErroViraReserva
+            reserva={mapa}
+            aoFalhar={() => {
+              setFalhou3D(true)
+              setEm3D(false)
+            }}
+          >
             <Suspense fallback={<p className="carregando">Preparando a sala</p>}>
               <Sala3D
                 sala={sala}
@@ -110,7 +128,7 @@ export function Poltronas({ sessao, daUrl }: { sessao: Sessao; daUrl: string[] }
                 visao={visao}
                 apontada={apontada?.id}
                 onEscolher={escolher}
-                onApontar={setApontada}
+                onApontar={apontar}
               />
             </Suspense>
             {visao && (

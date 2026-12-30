@@ -16,7 +16,7 @@ function escolherPagina({ partes: [area, id, etapa], poltronas }: Rota) {
 
   if (area === 'filme') {
     const filme = FILMES.find((f) => f.id === id)
-    if (filme) return { titulo: filme.titulo, cor: filme.cor, pagina: <PaginaFilme filme={filme} />, menu: true }
+    if (filme) return { titulo: filme.titulo, cor: filme.cor, pagina: <PaginaFilme key={id} filme={filme} />, menu: true }
   }
 
   if (area === 'ingresso') {
@@ -38,9 +38,9 @@ function escolherPagina({ partes: [area, id, etapa], poltronas }: Rota) {
         ),
       }
     if (sessao && etapa === 'poltronas')
-      return { titulo: 'Escolha as poltronas', cor: sessao.filme.cor, pagina: <Poltronas key={id} sessao={sessao} daUrl={poltronas} /> }
+      return { titulo: 'Escolha as poltronas', cor: sessao.filme.cor, pagina: <Poltronas key={`${id}?${poltronas}`} sessao={sessao} daUrl={poltronas} /> }
     if (sessao && etapa === 'resumo')
-      return { titulo: 'Resumo', cor: sessao.filme.cor, pagina: <Resumo key={id} sessao={sessao} daUrl={poltronas} /> }
+      return { titulo: 'Resumo', cor: sessao.filme.cor, pagina: <Resumo key={`${id}?${poltronas}`} sessao={sessao} daUrl={poltronas} /> }
   }
 
   return {

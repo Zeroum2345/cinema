@@ -20,12 +20,11 @@ export function proximosDias(agora: Date): Date[] {
 export function sessoesDoDia(filme: Filme, dia: Date): Sessao[] {
   const [ano, mes, data] = [dia.getFullYear(), dia.getMonth(), dia.getDate()]
   const numeroDoDia = Date.UTC(ano, mes, data) / 86_400_000
-  const indice = FILMES.indexOf(filme)
-  const sala = SALAS[(indice + numeroDoDia) % SALAS.length]
+  const sala = SALAS[(filme.numero + numeroDoDia) % SALAS.length]
   const intervalo = Math.ceil((filme.minutos + LIMPEZA) / 10) * 10
 
   const sessoes: Sessao[] = []
-  let minuto = 13 * 60 + ((indice * 3 + numeroDoDia) % 4) * 10
+  let minuto = 13 * 60 + ((filme.numero * 3 + numeroDoDia) % 4) * 10
   for (; minuto <= ULTIMA_ENTRADA && sessoes.length < 5; minuto += intervalo) {
     const hora = Math.floor(minuto / 60)
     const min = minuto % 60
@@ -40,7 +39,7 @@ export function sessoesDoDia(filme: Filme, dia: Date): Sessao[] {
 }
 
 export function acharSessao(id: string): Sessao | undefined {
-  const partes = /^([a-z0-9-]+)_(\d{4})-(\d\d)-(\d\d)_\d{4}$/.exec(id)
+  const partes = /^([a-z0-9-]+)_(20\d\d)-(\d\d)-(\d\d)_\d{4}$/.exec(id)
   const filme = partes && FILMES.find((f) => f.id === partes[1])
   if (!filme) return undefined
   const dia = new Date(Number(partes[2]), Number(partes[3]) - 1, Number(partes[4]))

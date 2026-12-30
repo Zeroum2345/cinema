@@ -67,6 +67,7 @@ export function useRota(): Rota {
       const posterAberto = () => document.querySelector<HTMLElement>('.cartaz > .poster')
       const origem = (tiraDe(nova.partes[1]) ?? posterAberto())?.getBoundingClientRect()
       const aplicar = () => {
+        document.querySelector('.em-percurso')?.remove()
         flushSync(() => setRota(nova))
         // Quem volta de outra página cai direto nos filmes; a abertura é só para quem chega ao site.
         const filmes = document.getElementById('em-cartaz')

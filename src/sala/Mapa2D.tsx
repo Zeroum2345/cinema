@@ -13,7 +13,7 @@ type Props = {
 
 export function Mapa2D({ sala, ocupadas, selecao, descrever, onEscolher, onApontar }: Props) {
   // Uma parada de Tab para a sala inteira; as setas andam entre as poltronas.
-  const [foco, setFoco] = useState(() => selecao[0] ?? sala.poltronas.find((p) => !ocupadas.has(p.id))!.id)
+  const [foco, setFoco] = useState(() => selecao[0] ?? (sala.poltronas.find((p) => !ocupadas.has(p.id)) ?? sala.poltronas[0]).id)
   // Em tela estreita o mapa rola para os lados; começa pelo centro da sala.
   const mapa = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -21,7 +21,7 @@ export function Mapa2D({ sala, ocupadas, selecao, descrever, onEscolher, onApont
     m.scrollLeft = (m.scrollWidth - m.clientWidth) / 2
   }, [])
 
-  const fileiras = Map.groupBy(sala.poltronas, (p) => p.fileira)
+  const fileiras = [...new Set(sala.poltronas.map((p) => p.fileira))]
 
   function andar(e: KeyboardEvent, p: Poltrona) {
     const passo = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]
@@ -38,10 +38,10 @@ export function Mapa2D({ sala, ocupadas, selecao, descrever, onEscolher, onApont
     <div ref={mapa} className="mapa" role="group" aria-label="Mapa da sala. Escolha até 8 poltronas. Use as setas para andar entre elas.">
       <div className="mapa-conteudo">
         <p className="mapa-tela">Tela</p>
-        {[...fileiras].map(([letra, poltronas]) => (
+        {fileiras.map((letra) => (
           <div className="fileira" key={letra}>
             <span aria-hidden="true">{letra}</span>
-            {poltronas.map((p, i) => {
+            {sala.poltronas.filter((p) => p.fileira === letra).map((p, i, poltronas) => {
               const ocupada = ocupadas.has(p.id)
               const escolhida = selecao.includes(p.id)
               const depoisDoCorredor = i > 0 && p.posicao[0] - poltronas[i - 1].posicao[0] > 1

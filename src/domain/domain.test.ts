@@ -71,14 +71,14 @@ test('só vende sessões futuras dentro dos 7 dias', () => {
   assert.equal(proximosDias(AGORA)[6].getDate(), 5)
 })
 
-test('ocupação é fixa, e o acompanhante nunca fica ocupado sozinho', () => {
+test('ocupação é fixa, e o acompanhante acompanha o seu espaço', () => {
   assert.deepEqual(poltronasOcupadas(sessao), poltronasOcupadas(sessao))
   for (const filme of FILMES)
     for (const dia of proximosDias(AGORA))
       for (const s of sessoesDoDia(filme, dia)) {
         const ocupadas = poltronasOcupadas(s)
         assert.ok(ocupadas.size > 0 && ocupadas.size < s.sala.poltronas.length * 0.8)
-        for (const p of s.sala.poltronas) if (p.par && ocupadas.has(p.id)) assert.ok(ocupadas.has(p.par))
+        for (const p of s.sala.poltronas) if (p.par) assert.equal(ocupadas.has(p.id), ocupadas.has(p.par))
       }
 })
 
@@ -132,6 +132,27 @@ test('compra salva o pedido e ocupa as poltronas', () => {
   assert.ok('erro' in comprar(sessao, itens, 'pix', AGORA))
 })
 
+test('compra nova preserva pedidos de filmes que saíram de cartaz', () => {
+  const antigo = { codigo: 'ANTIGO', sessaoId: 'parasita_2026-12-30_1300', itens: [{ poltrona: 'C1', meia: false }], pagamento: 'pix', total: 4000 }
+  dados.set('lume.pedidos', JSON.stringify([antigo]))
+  const r = comprar(sessao, [{ poltrona: livres()[0].id, meia: false }], 'pix', AGORA)
+  assert.ok('pedido' in r)
+  assert.deepEqual(lerPedidos(), [r.pedido])
+  assert.deepEqual(JSON.parse(dados.get('lume.pedidos')!), [antigo, r.pedido])
+})
+
+test('sala e horário não dependem da ordem dos filmes em cartaz', () => {
+  const ultimo = FILMES.at(-1)!
+  const antes = sessoesDoDia(ultimo, AGORA)
+  const removido = FILMES.shift()!
+  try {
+    assert.deepEqual(sessoesDoDia(ultimo, AGORA), antes)
+  } finally {
+    FILMES.unshift(removido)
+  }
+  assert.equal(new Set(FILMES.map((f) => f.numero % SALAS.length)).size, FILMES.length)
+})
+
 test('compra vazia, repetida ou de sessão iniciada falha', () => {
   const [a] = livres()
   const item = { poltrona: a.id, meia: false }
@@ -143,6 +164,11 @@ test('compra vazia, repetida ou de sessão iniciada falha', () => {
 test('armazenamento corrompido ou bloqueado não derruba o site', () => {
   for (const lixo of ['{', '{}', '[null, 1, {"codigo":"X"}]', '[{"codigo":"X","sessaoId":"y","itens":[],"total":1}]']) {
     dados.set('lume.pedidos', lixo)
+    assert.deepEqual(lerPedidos(), [])
+  }
+  const valido = { codigo: 'X', sessaoId: sessao.id, itens: [{ poltrona: 'C1', meia: false }], pagamento: 'pix', total: 1 }
+  for (const defeito of [{ itens: [] }, { pagamento: undefined }, { sessaoId: 'duna-parte-2_1960-01-01_1300' }]) {
+    dados.set('lume.pedidos', JSON.stringify([{ ...valido, ...defeito }]))
     assert.deepEqual(lerPedidos(), [])
   }
   Object.defineProperty(globalThis, 'localStorage', {
