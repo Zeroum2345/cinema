@@ -1,6 +1,6 @@
 # Sala 3D mais bonita: plano
 
-Status: **etapas 1 a 5 aprovadas (vinho); Parte B a fazer**. Baseado na Proposta 1 (redesenhar por código). Os termos seguem o [CONTEXT.md](../CONTEXT.md).
+Status: **concluído, etapas 1 a 9 aprovadas (vinho)**. Baseado na Proposta 1 (redesenhar por código). Os termos seguem o [CONTEXT.md](../CONTEXT.md).
 
 **Como vamos trabalhar:** uma etapa por vez. Cada etapa termina com imagens de antes e depois, e a seguinte só começa com o seu "ok". Commit e publicação só quando você pedir.
 
@@ -95,7 +95,7 @@ Em `poltrona.ts` e `Sala3D.tsx`:
 Os detalhes serão ajustados com o que aprendermos na Parte A.
 
 6. **Luz e sombras:** sala mais escura, sombras suaves e brilho vindo da tela.
-7. **Tela:** leve curvatura e moldura.
+7. **Tela:** plana, com moldura. A curvatura foi testada e descartada: no cinema, a tela costuma ser plana.
 8. **Paredes:** painéis acústicos, luminárias e cortinas ao lado da tela.
 9. **Piso:** carpete, degraus e corredores iluminados.
 

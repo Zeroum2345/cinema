@@ -2,11 +2,14 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { acharPoltrona } from '../domain/compra.ts'
 import { imagemDoFilme, type Filme } from '../domain/filmes.ts'
 import { DEGRAU, PASSO_FILEIRA, type Poltrona, type Sala } from '../domain/salas.ts'
 import { TRACOS } from '../Icone.tsx'
 import { movimentoReduzido } from '../rota.ts'
+import { criarDegraus } from './degraus.ts'
+import { criarCanelado, criarCortinas, criarParede, medidas } from './paredes.ts'
 import { criarEspaco, criarMarcacao, criarPiso, criarPoltrona, criarVeludo } from './poltrona.ts'
 
 type Props = {
@@ -21,8 +24,8 @@ type Props = {
 }
 
 // Tons médios e escuros: a escolhida, na cor clara do filme, é sempre a mais luminosa da sala.
-// A legenda e o mapa usam estes tons como aparecem sob a luz da sala (`.t-*` em estilo.css).
-const CORES = { comum: '#651526', premium: '#8c2839', acompanhante: '#34517f', cadeirante: '#6ba3f2', ocupada: '#1d1b1a' }
+// A legenda e o mapa usam versões mais claras destes tons, para os números ficarem legíveis (`.t-*` em estilo.css).
+const CORES = { comum: '#761830', premium: '#962c45', acompanhante: '#34517f', cadeirante: '#6ba3f2', ocupada: '#211f1f' }
 // Acima de 1, a cor passa do que a luz da sala permitiria: a escolhida parece acesa, e a apontada clareia sem mudar de tom.
 const BRILHO = { escolhida: 1.5, apontada: 2.6 }
 const TOQUE = matchMedia('(pointer: coarse)').matches
@@ -58,18 +61,10 @@ export default function Sala3D(props: Props) {
       aria-label="Sala em 3D. Para escolher poltronas pelo teclado, use o modo Mapa."
       style={{ cursor: clicavel ? 'pointer' : 'grab' }}
     >
-      <Canvas frameloop="demand" dpr={[1, TOQUE ? 1.5 : 2]} camera={{ near: 0.05, far: 80 }}>
+      <Canvas frameloop="demand" shadows="percentage" dpr={[1, TOQUE ? 1.5 : 2]} camera={{ near: 0.05, far: 80 }}>
         <color attach="background" args={['#0b0a0a']} />
-        <ambientLight intensity={0.9} />
-        <directionalLight position={[2, 9, 14]} intensity={1.5} color="#ffe9cf" />
-        {/* A luz que vem da tela, na cor do filme. */}
-        <directionalLight position={[0, sala.tela.posicao[1], sala.tela.posicao[2]]} intensity={2.2} color={filme.cor} />
-        <pointLight
-          position={[0, sala.tela.posicao[1], sala.tela.posicao[2] + 1.5]}
-          intensity={sala.tela.largura * 9}
-          color={filme.cor}
-        />
-        <Ambiente sala={sala} />
+        <Luz sala={sala} filme={filme} />
+        <Ambiente sala={sala} filme={filme} veludo={veludo} />
         <Tela sala={sala} filme={filme} />
         {[
           { poltronas: lugares.comuns, forma: comum },
@@ -84,7 +79,7 @@ export default function Sala3D(props: Props) {
               roughness={0.95}
               sheen={1}
               sheenRoughness={0.45}
-              sheenColor="#6b5a58"
+              sheenColor="#352a2b"
             />
           </Lote>
         ))}
@@ -153,11 +148,11 @@ function Lote({ poltronas, forma, filme, ocupadas, selecao, apontada, onEscolher
   }
   return (
     <>
-      <instancedMesh ref={malha} args={[forma, undefined, poltronas.length]} {...eventos}>
+      <instancedMesh ref={malha} castShadow={!!estrutura} receiveShadow args={[forma, undefined, poltronas.length]} {...eventos}>
         {children}
       </instancedMesh>
       {estrutura && (
-        <instancedMesh ref={malhaDaEstrutura} args={[estrutura, undefined, poltronas.length]} {...eventos}>
+        <instancedMesh ref={malhaDaEstrutura} castShadow receiveShadow args={[estrutura, undefined, poltronas.length]} {...eventos}>
           <meshStandardMaterial color="#1c1a1a" roughness={0.45} />
         </instancedMesh>
       )}
@@ -165,41 +160,193 @@ function Lote({ poltronas, forma, filme, ocupadas, selecao, apontada, onEscolher
   )
 }
 
-function Ambiente({ sala }: { sala: Sala }) {
-  const largura = sala.largura + 2.6
-  const frente = sala.tela.posicao[2] - 0.3
-  const fundo = (sala.fileiras - 1) * PASSO_FILEIRA + 1.6
-  const altura = Math.max(sala.tela.posicao[1] + sala.tela.altura / 2 + 0.8, sala.fileiras * DEGRAU + 2.6)
+/** Sala à meia-luz: a tela ilumina de frente, na cor do filme, e um foco no teto revela o vinho por trás. */
+function Luz({ sala, filme }: { sala: Sala; filme: Filme }) {
+  const gl = useThree((s) => s.gl)
+  const invalidate = useThree((s) => s.invalidate)
+  const [, yTela, zTela] = sala.tela.posicao
+  const fundo = (sala.fileiras - 1) * PASSO_FILEIRA
+  const alvo = useMemo(() => {
+    const o = new THREE.Object3D()
+    o.position.set(0, (sala.fileiras * DEGRAU) / 2, fundo / 2)
+    return o
+  }, [sala, fundo])
+  const corDaTela = useMemo(() => new THREE.Color(filme.cor).lerp(new THREE.Color('#ffffff'), 0.25), [filme])
+
+  // Nada que faz sombra se move: ela é calculada uma vez por sala, e não a cada quadro.
+  useLayoutEffect(() => {
+    const refazer = () => {
+      gl.shadowMap.needsUpdate = true
+      invalidate()
+    }
+    gl.shadowMap.autoUpdate = false
+    refazer()
+    // O navegador do celular pode descartar a cena em segundo plano, e as sombras vão junto.
+    gl.domElement.addEventListener('webglcontextrestored', refazer)
+    return () => gl.domElement.removeEventListener('webglcontextrestored', refazer)
+  }, [gl, sala, invalidate])
+
+  const sombra = {
+    castShadow: true,
+    'shadow-mapSize': TOQUE ? [1024, 1024] : [2048, 2048],
+    'shadow-normalBias': 0.03,
+    'shadow-camera-near': 0.5,
+    'shadow-camera-far': 40,
+  } as const
   return (
     <>
-      {/* Só as faces internas aparecem: de fora, enxerga-se através da parede mais próxima. */}
-      <mesh position={[0, altura / 2 - 0.01, (frente + fundo) / 2]}>
-        <boxGeometry args={[largura, altura, fundo - frente]} />
-        <meshStandardMaterial color="#2e2a27" roughness={1} side={THREE.BackSide} />
-      </mesh>
-      {Array.from({ length: sala.fileiras - 1 }, (_, i) => {
-        const topo = (i + 1) * DEGRAU
-        const z = (i + 1) * PASSO_FILEIRA + 0.05
-        return (
-          <group key={i}>
-            <mesh position={[0, topo / 2, z]}>
-              <boxGeometry args={[largura, topo, PASSO_FILEIRA]} />
-              <meshStandardMaterial color="#2b2725" roughness={1} />
-            </mesh>
-            {/* Luz de piso na quina do degrau. */}
-            <mesh position={[0, topo - 0.03, z - PASSO_FILEIRA / 2 - 0.005]}>
-              <boxGeometry args={[largura, 0.015, 0.01]} />
-              <meshBasicMaterial color="#6b5a45" />
-            </mesh>
-          </group>
-        )
-      })}
+      <primitive object={alvo} />
+      <ambientLight intensity={0.55} color="#fff1ec" />
+      <spotLight
+        {...sombra}
+        position={[1.5, sala.fileiras * DEGRAU + 9, fundo + 5]}
+        target={alvo}
+        angle={Math.atan((sala.largura / 2 + 4) / 9)}
+        penumbra={1}
+        decay={0}
+        intensity={3}
+        color="#ffeee2"
+        shadow-radius={5}
+      />
+      <spotLight
+        {...sombra}
+        position={[0, yTela, zTela + 0.1]}
+        target={alvo}
+        angle={1.2}
+        penumbra={1}
+        decay={1}
+        intensity={26}
+        color={corDaTela}
+        shadow-radius={8}
+      />
+      <pointLight position={[0, yTela, zTela + 1.2]} intensity={sala.tela.largura * 6} color={corDaTela} />
     </>
   )
 }
 
+function Ambiente({ sala, filme, veludo }: { sala: Sala; filme: Filme; veludo: THREE.Texture }) {
+  const { largura, altura, frente, fundo } = medidas(sala)
+  const cortinas = useMemo(() => criarCortinas(sala), [sala])
+  const [foco, canelado] = useMemo(() => [criarFoco(), criarCanelado()], [])
+  const brilho = useMemo(() => criarBrilho(largura, altura, sala.tela), [largura, altura, sala])
+  useEffect(() => () => brilho.dispose(), [brilho])
+  return (
+    <>
+      {/* Só as faces internas aparecem: de fora, enxerga-se através da parede mais próxima. */}
+      <mesh receiveShadow position={[0, altura / 2 - 0.01, (frente + fundo) / 2]}>
+        <boxGeometry args={[largura, altura, fundo - frente]} />
+        <meshStandardMaterial color="#2e2a27" roughness={1} side={THREE.BackSide} dithering />
+      </mesh>
+      {/* O clarão da tela na parede atrás dela. */}
+      <mesh position={[0, altura / 2 - 0.01, frente + 0.02]}>
+        <planeGeometry args={[largura, altura]} />
+        <meshBasicMaterial map={brilho} color={filme.cor} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} dithering />
+      </mesh>
+      <mesh geometry={cortinas} receiveShadow>
+        <meshPhysicalMaterial
+          map={veludo}
+          bumpMap={veludo}
+          bumpScale={3}
+          color="#4c1b27"
+          roughness={0.95}
+          sheen={1}
+          sheenRoughness={0.45}
+          sheenColor="#352a2b"
+          dithering
+        />
+      </mesh>
+      <Parede sala={sala} lado={-1} foco={foco} canelado={canelado} />
+      <Parede sala={sala} lado={1} foco={foco} canelado={canelado} />
+      <Piso sala={sala} veludo={veludo} foco={foco} />
+    </>
+  )
+}
+
+function Piso({ sala, veludo, foco }: { sala: Sala; veludo: THREE.Texture; foco: THREE.Texture }) {
+  const { carpete, luzes, clarao } = useMemo(() => criarDegraus(sala), [sala])
+  return (
+    <>
+      <mesh geometry={carpete} castShadow receiveShadow>
+        <meshStandardMaterial map={veludo} bumpMap={veludo} bumpScale={2} color="#33272a" roughness={1} dithering />
+      </mesh>
+      <mesh geometry={luzes}>
+        <meshBasicMaterial color="#6a4627" />
+      </mesh>
+      <mesh geometry={clarao}>
+        <meshBasicMaterial map={foco} color="#ffb878" transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} dithering />
+      </mesh>
+    </>
+  )
+}
+
+/** Some quando a câmera passa para fora dela, como a parede em que se apoia. */
+function Parede({ sala, lado, foco, canelado }: { sala: Sala; lado: -1 | 1; foco: THREE.Texture; canelado: THREE.Texture }) {
+  const { paineis, lampadas, clarao } = useMemo(() => criarParede(sala, lado), [sala, lado])
+  const grupo = useRef<THREE.Group>(null)
+  useFrame(({ camera }) => {
+    grupo.current!.visible = camera.position.x * lado < medidas(sala).largura / 2
+  })
+  return (
+    <group ref={grupo}>
+      <mesh geometry={paineis} receiveShadow>
+        <meshStandardMaterial map={canelado} color="#483f3b" roughness={1} dithering />
+      </mesh>
+      <mesh geometry={lampadas}>
+        <meshBasicMaterial color="#8a5c33" />
+      </mesh>
+      {/* Luz desenhada, e não calculada: uma fonte de verdade por luminária pesaria no celular. */}
+      <mesh geometry={clarao}>
+        <meshBasicMaterial map={foco} color="#ffb878" transparent opacity={0.17} blending={THREE.AdditiveBlending} depthWrite={false} dithering />
+      </mesh>
+    </group>
+  )
+}
+
+/** Halo desfocado em volta da tela, do tamanho da parede. */
+function criarBrilho(largura: number, altura: number, tela: Sala['tela']) {
+  const escala = 256 / largura
+  const quadro = document.createElement('canvas')
+  quadro.width = 256
+  quadro.height = Math.round(altura * escala)
+  const c = quadro.getContext('2d')!
+  c.fillRect(0, 0, quadro.width, quadro.height)
+  // Só a sombra interessa: o retângulo que a projeta fica fora do quadro.
+  c.shadowColor = '#fff'
+  c.shadowBlur = 2.4 * escala
+  c.shadowOffsetX = 2 * quadro.width
+  const topo = altura - 0.01 - tela.posicao[1] - tela.altura / 2
+  c.fillRect((largura - tela.largura) / 2 * escala - 2 * quadro.width, topo * escala, tela.largura * escala, tela.altura * escala)
+  const textura = new THREE.CanvasTexture(quadro)
+  textura.colorSpace = THREE.SRGBColorSpace
+  return textura
+}
+
+/** Mancha de luz que some para as bordas. */
+function criarFoco() {
+  const quadro = document.createElement('canvas')
+  quadro.width = quadro.height = 128
+  const c = quadro.getContext('2d')!
+  const degrade = c.createRadialGradient(64, 64, 0, 64, 64, 64)
+  for (const [onde, tom] of [[0, 255], [0.15, 170], [0.4, 70], [0.7, 18], [1, 0]]) degrade.addColorStop(onde, `rgb(${tom} ${tom} ${tom})`)
+  c.fillStyle = degrade
+  c.fillRect(0, 0, 128, 128)
+  const textura = new THREE.CanvasTexture(quadro)
+  textura.colorSpace = THREE.SRGBColorSpace
+  return textura
+}
+
+/** Moldura em volta da tela. */
+function criarMoldura({ largura, altura }: Sala['tela']) {
+  const [borda, fundura] = [0.12, 0.14]
+  const travessa = (s: number) =>
+    new THREE.BoxGeometry(largura + 2 * borda, borda, fundura).translate(0, (s * (altura + borda)) / 2, 0)
+  const lateral = (s: number) => new THREE.BoxGeometry(borda, altura, fundura).translate((s * (largura + borda)) / 2, 0, 0)
+  return mergeGeometries([travessa(1), travessa(-1), lateral(1), lateral(-1)])!
+}
+
 function Tela({ sala, filme }: { sala: Sala; filme: Filme }) {
   const { largura, altura, posicao } = sala.tela
+  const moldura = useMemo(() => criarMoldura(sala.tela), [sala])
   const [imagem, setImagem] = useState<THREE.Texture | null>(null)
   const invalidate = useThree((s) => s.invalidate)
 
@@ -222,10 +369,15 @@ function Tela({ sala, filme }: { sala: Sala; filme: Filme }) {
   }, [filme, largura, altura, invalidate])
 
   return (
-    <mesh position={posicao}>
-      <planeGeometry args={[largura, altura]} />
-      <meshBasicMaterial key={imagem ? 'imagem' : 'cor'} map={imagem} color={imagem ? '#ffffff' : filme.cor} toneMapped={false} />
-    </mesh>
+    <group position={posicao}>
+      <mesh>
+        <planeGeometry args={[largura, altura]} />
+        <meshBasicMaterial key={imagem ? 'imagem' : 'cor'} map={imagem} color={imagem ? '#ffffff' : filme.cor} toneMapped={false} />
+      </mesh>
+      <mesh geometry={moldura}>
+        <meshStandardMaterial color="#050505" roughness={0.6} />
+      </mesh>
+    </group>
   )
 }
 

@@ -289,7 +289,7 @@ Preto e branco. A tira ativa ganha cor e altura em 0,6s. As tiras sobem uma apó
 
 ### Mapa e Sala 3D
 
-O mapa tem Poltronas de `clamp(1.75rem, 4.4vh, 2.5rem)`, separadas por 5px. A Sala 3D tem paredes escuras, luz de piso nos degraus e iluminação na Cor do Filme. Ao escolher uma Poltrona, a câmera viaja até ela em 1,3s.
+O mapa tem Poltronas de `clamp(1.75rem, 4.4vh, 2.5rem)`, separadas por 5px. A Sala 3D fica à meia-luz: a tela, plana e com moldura preta, brilha na Cor do Filme; um foco neutro no teto revela as Poltronas e as sombras são suaves. As paredes têm painéis de tecido com ondulação quase imperceptível e luminárias âmbar, sempre mais fracas que a Poltrona escolhida; as cortinas são de um vinho mais escuro que o das Poltronas. O piso é de carpete escuro, e só os corredores têm luz: um filete âmbar na quina de cada degrau, mais fraco que as luminárias. O foco precisa continuar neutro, para as ocupadas não puxarem para o marrom. Ao escolher uma Poltrona, a câmera viaja até ela em 1,3s.
 
 ### Ingresso
 
