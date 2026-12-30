@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T04:58:48+00:00",
+  "title": "Design System: Lume",
+  "extensions": {
+    "colorMeta": {
+      "fundo": {
+        "role": "neutral",
+        "displayName": "Preto da Sala",
+        "canonical": "#0b0a0a",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#f2f0ec",
+        "tonalRamp": [
+          "oklch(15% 0.003 85)",
+          "oklch(26% 0.004 85)",
+          "oklch(38% 0.005 85)",
+          "oklch(49% 0.006 85)",
+          "oklch(61% 0.006 85)",
+          "oklch(72% 0.005 85)",
+          "oklch(84% 0.003 85)",
+          "oklch(95% 0.001 85)"
+        ]
+      },
+      "apagado": {
+        "role": "neutral",
+        "displayName": "Cinza Apagado",
+        "canonical": "#a3a09a",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.006 85)",
+          "oklch(38% 0.008 85)",
+          "oklch(49% 0.009 85)",
+          "oklch(61% 0.009 85)",
+          "oklch(72% 0.008 85)",
+          "oklch(84% 0.005 85)",
+          "oklch(95% 0.002 85)"
+        ]
+      },
+      "superficie": {
+        "role": "neutral",
+        "displayName": "Carvão",
+        "canonical": "#1f1d1b",
+        "tonalRamp": [
+          "oklch(15% 0.001 68)",
+          "oklch(26% 0.002 68)",
+          "oklch(38% 0.002 68)",
+          "oklch(49% 0.002 68)",
+          "oklch(61% 0.002 68)",
+          "oklch(72% 0.002 68)",
+          "oklch(84% 0.001 68)",
+          "oklch(95% 0.001 68)"
+        ]
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Grafite",
+        "canonical": "#45423e",
+        "tonalRamp": [
+          "oklch(15% 0.004 75)",
+          "oklch(26% 0.005 75)",
+          "oklch(38% 0.007 75)",
+          "oklch(49% 0.008 75)",
+          "oklch(61% 0.008 75)",
+          "oklch(72% 0.007 75)",
+          "oklch(84% 0.004 75)",
+          "oklch(95% 0.002 75)"
+        ]
+      },
+      "cor": {
+        "role": "primary",
+        "displayName": "Cor do Filme",
+        "canonical": "#f2f0ec",
+        "tonalRamp": [
+          "oklch(15% 0.003 85)",
+          "oklch(26% 0.004 85)",
+          "oklch(38% 0.005 85)",
+          "oklch(49% 0.006 85)",
+          "oklch(61% 0.006 85)",
+          "oklch(72% 0.005 85)",
+          "oklch(84% 0.003 85)",
+          "oklch(95% 0.001 85)"
+        ]
+      },
+      "filme-duna": {
+        "role": "primary",
+        "displayName": "Filme duna",
+        "canonical": "#ffb169",
+        "tonalRamp": [
+          "oklch(15% 0.031 74)",
+          "oklch(26% 0.048 74)",
+          "oklch(38% 0.061 74)",
+          "oklch(49% 0.068 74)",
+          "oklch(61% 0.068 74)",
+          "oklch(72% 0.058 74)",
+          "oklch(84% 0.037 74)",
+          "oklch(95% 0.017 74)"
+        ]
+      },
+      "filme-blade-runner": {
+        "role": "primary",
+        "displayName": "Filme blade runner",
+        "canonical": "#63d3d0",
+        "tonalRamp": [
+          "oklch(15% 0.063 308)",
+          "oklch(26% 0.098 308)",
+          "oklch(38% 0.127 308)",
+          "oklch(49% 0.141 308)",
+          "oklch(61% 0.141 308)",
+          "oklch(72% 0.120 308)",
+          "oklch(84% 0.077 308)",
+          "oklch(95% 0.035 308)"
+        ]
+      },
+      "filme-mad-max": {
+        "role": "primary",
+        "displayName": "Filme mad max",
+        "canonical": "#ffc83d",
+        "tonalRamp": [
+          "oklch(15% 0.066 67)",
+          "oklch(26% 0.103 67)",
+          "oklch(38% 0.133 67)",
+          "oklch(49% 0.147 67)",
+          "oklch(61% 0.147 67)",
+          "oklch(72% 0.125 67)",
+          "oklch(84% 0.081 67)",
+          "oklch(95% 0.037 67)"
+        ]
+      },
+      "filme-la-la-land": {
+        "role": "primary",
+        "displayName": "Filme la la land",
+        "canonical": "#b7a2ff",
+        "tonalRamp": [
+          "oklch(15% 0.055 24)",
+          "oklch(26% 0.085 24)",
+          "oklch(38% 0.110 24)",
+          "oklch(49% 0.122 24)",
+          "oklch(61% 0.122 24)",
+          "oklch(72% 0.104 24)",
+          "oklch(84% 0.067 24)",
+          "oklch(95% 0.031 24)"
+        ]
+      },
+      "filme-aranhaverso": {
+        "role": "primary",
+        "displayName": "Filme aranhaverso",
+        "canonical": "#ff8f85",
+        "tonalRamp": [
+          "oklch(15% 0.054 266)",
+          "oklch(26% 0.084 266)",
+          "oklch(38% 0.108 266)",
+          "oklch(49% 0.120 266)",
+          "oklch(61% 0.120 266)",
+          "oklch(72% 0.102 266)",
+          "oklch(84% 0.066 266)",
+          "oklch(95% 0.030 266)"
+        ]
+      },
+      "filme-ainda-estou-aqui": {
+        "role": "primary",
+        "displayName": "Filme ainda estou aqui",
+        "canonical": "#86c9e0",
+        "tonalRamp": [
+          "oklch(15% 0.034 222)",
+          "oklch(26% 0.053 222)",
+          "oklch(38% 0.068 222)",
+          "oklch(49% 0.075 222)",
+          "oklch(61% 0.075 222)",
+          "oklch(72% 0.064 222)",
+          "oklch(84% 0.041 222)",
+          "oklch(95% 0.019 222)"
+        ]
+      },
+      "palavra": {
+        "role": "neutral",
+        "displayName": "Palavra",
+        "canonical": "#2b2a28",
+        "tonalRamp": [
+          "oklch(15% 0.002 85)",
+          "oklch(26% 0.003 85)",
+          "oklch(38% 0.003 85)",
+          "oklch(49% 0.004 85)",
+          "oklch(61% 0.004 85)",
+          "oklch(72% 0.003 85)",
+          "oklch(84% 0.002 85)",
+          "oklch(95% 0.001 85)"
+        ]
+      },
+      "poltrona-comum": {
+        "role": "state",
+        "displayName": "Poltrona comum",
+        "canonical": "#5c5751",
+        "tonalRamp": [
+          "oklch(15% 0.005 73)",
+          "oklch(26% 0.008 73)",
+          "oklch(38% 0.010 73)",
+          "oklch(49% 0.012 73)",
+          "oklch(61% 0.012 73)",
+          "oklch(72% 0.010 73)",
+          "oklch(84% 0.006 73)",
+          "oklch(95% 0.003 73)"
+        ]
+      },
+      "poltrona-premium": {
+        "role": "state",
+        "displayName": "Poltrona premium",
+        "canonical": "#aaa298",
+        "tonalRamp": [
+          "oklch(15% 0.008 74)",
+          "oklch(26% 0.012 74)",
+          "oklch(38% 0.015 74)",
+          "oklch(49% 0.017 74)",
+          "oklch(61% 0.017 74)",
+          "oklch(72% 0.014 74)",
+          "oklch(84% 0.009 74)",
+          "oklch(95% 0.004 74)"
+        ]
+      },
+      "poltrona-cadeirante": {
+        "role": "state",
+        "displayName": "Poltrona cadeirante",
+        "canonical": "#35649f",
+        "tonalRamp": [
+          "oklch(15% 0.049 255)",
+          "oklch(26% 0.076 255)",
+          "oklch(38% 0.097 255)",
+          "oklch(49% 0.108 255)",
+          "oklch(61% 0.108 255)",
+          "oklch(72% 0.092 255)",
+          "oklch(84% 0.059 255)",
+          "oklch(95% 0.027 255)"
+        ]
+      },
+      "poltrona-acompanhante-borda": {
+        "role": "state",
+        "displayName": "Poltrona acompanhante borda",
+        "canonical": "#7fa6d6",
+        "tonalRamp": [
+          "oklch(15% 0.037 254)",
+          "oklch(26% 0.058 254)",
+          "oklch(38% 0.074 254)",
+          "oklch(49% 0.082 254)",
+          "oklch(61% 0.082 254)",
+          "oklch(72% 0.070 254)",
+          "oklch(84% 0.045 254)",
+          "oklch(95% 0.021 254)"
+        ]
+      },
+      "poltrona-ocupada-numero": {
+        "role": "state",
+        "displayName": "Poltrona ocupada numero",
+        "canonical": "#77736c",
+        "tonalRamp": [
+          "oklch(15% 0.005 82)",
+          "oklch(26% 0.008 82)",
+          "oklch(38% 0.011 82)",
+          "oklch(49% 0.012 82)",
+          "oklch(61% 0.012 82)",
+          "oklch(72% 0.010 82)",
+          "oklch(84% 0.006 82)",
+          "oklch(95% 0.003 82)"
+        ]
+      },
+      "ingresso-apagado": {
+        "role": "neutral",
+        "displayName": "Ingresso apagado",
+        "canonical": "#5c5851",
+        "tonalRamp": [
+          "oklch(15% 0.006 82)",
+          "oklch(26% 0.009 82)",
+          "oklch(38% 0.011 82)",
+          "oklch(49% 0.012 82)",
+          "oklch(61% 0.012 82)",
+          "oklch(72% 0.010 82)",
+          "oklch(84% 0.007 82)",
+          "oklch(95% 0.003 82)"
+        ]
+      },
+      "ingresso-picote": {
+        "role": "neutral",
+        "displayName": "Ingresso picote",
+        "canonical": "#a9a49a",
+        "tonalRamp": [
+          "oklch(15% 0.007 85)",
+          "oklch(26% 0.011 85)",
+          "oklch(38% 0.014 85)",
+          "oklch(49% 0.015 85)",
+          "oklch(61% 0.015 85)",
+          "oklch(72% 0.013 85)",
+          "oklch(84% 0.008 85)",
+          "oklch(95% 0.004 85)"
+        ]
+      },
+      "erro": {
+        "role": "state",
+        "displayName": "Erro",
+        "canonical": "#4a1414",
+        "tonalRamp": [
+          "oklch(15% 0.037 24)",
+          "oklch(26% 0.058 24)",
+          "oklch(38% 0.074 24)",
+          "oklch(49% 0.082 24)",
+          "oklch(61% 0.082 24)",
+          "oklch(72% 0.070 24)",
+          "oklch(84% 0.045 24)",
+          "oklch(95% 0.021 24)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Títulos de filme e de página."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Seções e total na barra de Poltronas."
+      },
+      "numero": {
+        "displayName": "Número",
+        "purpose": "Horários das Sessões."
+      },
+      "sinopse": {
+        "displayName": "Sinopse",
+        "purpose": "Sinopse do filme."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Textos e controles."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Legenda das Poltronas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dia-escolhido",
+        "value": "inset 0 0 0 2px var(--cor)",
+        "purpose": "Contorno do dia escolhido."
+      },
+      {
+        "name": "opcao-marcada",
+        "value": "inset 0 0 0 1px var(--cor)",
+        "purpose": "Reforço da borda da opção marcada."
+      },
+      {
+        "name": "poltrona-escolhida",
+        "value": "inset 0 0 0 2px #000",
+        "purpose": "Anel preto da Poltrona escolhida no mapa."
+      }
+    ],
+    "motion": [
+      {
+        "name": "saida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva das mudanças de forma e das transições de página."
+      },
+      {
+        "name": "poster",
+        "value": "0.7s",
+        "purpose": "Largura e recorte do pôster; o filtro usa 0.5s."
+      },
+      {
+        "name": "pagina",
+        "value": "0.65s",
+        "purpose": "Transição entre páginas, do pôster à tela cheia."
+      },
+      {
+        "name": "controle",
+        "value": "0.2s",
+        "purpose": "Resposta de botões e links."
+      },
+      {
+        "name": "camera",
+        "value": "1.3s",
+        "purpose": "Viagem da câmera até a Poltrona, com aceleração cúbica."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compacto",
+        "value": "1024px"
+      },
+      {
+        "name": "celular",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "botao",
+      "description": "Ação única da etapa, na Cor do Filme.",
+      "html": "<button class=\"ds-botao\">Escolher sessão</button>",
+      "css": ".ds-botao{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;display:inline-block;box-sizing:border-box;border:0;padding:.8rem 1.4rem;border-radius:6px;font-weight:500;white-space:nowrap;cursor:pointer;transition:filter .2s;background:var(--cor);color:#000}.ds-botao:hover{filter:brightness(1.15)}.ds-botao:active{filter:brightness(.9)}.ds-botao:focus-visible{outline:2px solid var(--texto);outline-offset:3px}.ds-botao:disabled{background:var(--superficie);color:var(--apagado);cursor:not-allowed;filter:none}"
+    },
+    {
+      "name": "Botão secundário",
+      "kind": "button",
+      "refersTo": "botao-secundario",
+      "description": "Ação de apoio sobre o palco.",
+      "html": "<button class=\"ds-sec\">Ver a sala inteira</button>",
+      "css": ".ds-sec{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;display:inline-block;box-sizing:border-box;border:0;padding:.8rem 1.4rem;border-radius:6px;font-weight:500;white-space:nowrap;cursor:pointer;transition:filter .2s;background:var(--superficie);color:var(--texto)}.ds-sec:hover{filter:brightness(1.15)}.ds-sec:active{filter:brightness(.9)}.ds-sec:focus-visible{outline:2px solid var(--texto);outline-offset:3px}"
+    },
+    {
+      "name": "Botão de ícone",
+      "kind": "button",
+      "refersTo": "botao-icone",
+      "description": "Voltar à etapa anterior.",
+      "html": "<button class=\"ds-voltar\" aria-label=\"Voltar\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 5.5L8 12l6.5 6.5\"/></svg></button>",
+      "css": ".ds-voltar{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:6px;background:var(--superficie);color:var(--texto);cursor:pointer}.ds-voltar:hover,.ds-voltar:active{background:var(--linha)}.ds-voltar:focus-visible{outline:2px solid var(--texto);outline-offset:3px}"
+    },
+    {
+      "name": "Menu flutuante",
+      "kind": "nav",
+      "refersTo": "menu-item",
+      "description": "Navegação fixa no centro da base, ausente durante a compra.",
+      "html": "<nav class=\"ds-menu\" aria-label=\"Principal\"><a href=\"#/\" aria-current=\"page\">Filmes</a><a href=\"#/ingressos\">Ingressos</a></nav>",
+      "css": ".ds-menu{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;display:flex;gap:4px}.ds-menu a{padding:.7rem 1.1rem;border-radius:6px;background:var(--superficie);color:var(--apagado);text-decoration:none;transition:color .2s,background .4s}.ds-menu a:hover,.ds-menu a:active{color:var(--texto)}.ds-menu a[aria-current]{background:var(--linha);color:var(--texto)}.ds-menu .ds-marca{color:var(--texto);font-weight:600}.ds-menu a:focus-visible{outline:2px solid var(--texto);outline-offset:3px}"
+    },
+    {
+      "name": "Dia",
+      "kind": "chip",
+      "refersTo": "dia",
+      "description": "Escolha da data da Sessão.",
+      "html": "<button class=\"ds-dia\" aria-pressed=\"true\"><span>Hoje</span><strong>31/12</strong></button> <button class=\"ds-dia\" aria-pressed=\"false\"><span>sex</span><strong>01/01</strong></button>",
+      "css": ".ds-dia{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;display:inline-grid;min-width:4rem;padding:.7rem .4rem;border:0;border-radius:6px;background:var(--superficie);color:var(--texto);text-align:center;cursor:pointer}.ds-dia span{color:var(--apagado)}.ds-dia strong{font-weight:500;font-variant-numeric:tabular-nums}.ds-dia:hover,.ds-dia:active{background:var(--linha)}.ds-dia[aria-pressed=true]{background:var(--linha);box-shadow:inset 0 0 0 2px var(--cor)}.ds-dia[aria-pressed=true] span{color:var(--texto)}.ds-dia:focus-visible{outline:2px solid var(--texto);outline-offset:-3px}"
+    },
+    {
+      "name": "Opção",
+      "kind": "input",
+      "refersTo": "opcao",
+      "description": "Inteira ou meia e forma de pagamento.",
+      "html": "<div class=\"ds-opcoes\"><label><input type=\"radio\" name=\"ds-tipo\" checked><span>Inteira <strong>R$ 40,00</strong></span></label><label><input type=\"radio\" name=\"ds-tipo\"><span>Meia <strong>R$ 20,00</strong></span></label></div>",
+      "css": ".ds-opcoes{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;display:flex;gap:6px;color:var(--texto)}.ds-opcoes label{position:relative;flex:1;cursor:pointer}.ds-opcoes input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.ds-opcoes span{display:flex;gap:0 .65rem;padding:.8rem 1rem;border:1px solid var(--linha);border-radius:6px}.ds-opcoes strong{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}.ds-opcoes span::before{content:\"\";box-sizing:border-box;align-self:center;width:.9rem;height:.9rem;border:1.5px solid var(--apagado);border-radius:50%}.ds-opcoes label:hover span,.ds-opcoes label:active span{background:var(--superficie)}.ds-opcoes input:checked+span{background:var(--superficie);border-color:var(--cor);box-shadow:inset 0 0 0 1px var(--cor)}.ds-opcoes input:checked+span::before{border:.28rem solid var(--cor)}.ds-opcoes input:focus-visible+span{outline:2px solid var(--texto);outline-offset:3px}"
+    },
+    {
+      "name": "Poltrona no mapa",
+      "kind": "custom",
+      "refersTo": "poltrona",
+      "description": "Comum, premium, escolhida e ocupada, distintas também pela forma.",
+      "html": "<div class=\"ds-fileira\"><button>1</button><button class=\"ds-premium\">2</button><button class=\"ds-escolhida\" aria-pressed=\"true\">3</button><button class=\"ds-ocupada\" aria-disabled=\"true\" aria-label=\"4, ocupada\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>",
+      "css": ".ds-fileira{display:flex;gap:5px}.ds-fileira button{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;position:relative;box-sizing:border-box;display:grid;place-items:center;width:2.2rem;height:2.2rem;padding:0;border:1px solid transparent;border-radius:6px 6px 4px 4px;background:#5c5751;color:var(--texto);font-size:.875rem;cursor:pointer}.ds-fileira .ds-premium{background:#aaa298;color:#000}.ds-fileira .ds-premium::before{content:\"\";position:absolute;top:3px;width:45%;height:3px;border-radius:2px;background:#000}.ds-fileira .ds-escolhida{background:var(--cor);color:#000;border-color:var(--cor);box-shadow:inset 0 0 0 2px #000;font-weight:700}.ds-fileira .ds-ocupada{background:#000;border-color:var(--linha);color:#77736c;cursor:not-allowed}.ds-fileira button:not([aria-disabled=true]):hover,.ds-fileira button:not([aria-disabled=true]):active{filter:brightness(1.25)}.ds-fileira button:focus-visible{outline:2px solid var(--texto);outline-offset:3px}"
+    },
+    {
+      "name": "Linha de Sessão",
+      "kind": "custom",
+      "refersTo": "numero",
+      "description": "Horário grande, Sala e Poltronas livres.",
+      "html": "<a class=\"ds-sessao\" href=\"#\"><strong>13:10</strong><span>Sala 4</span><span>96 poltronas livres</span></a>",
+      "css": ".ds-sessao{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;display:grid;grid-template-columns:1.3fr 1fr auto;align-items:baseline;gap:1rem;padding:.75rem 0;color:var(--apagado);text-decoration:none}.ds-sessao strong{color:var(--texto);font-size:2.5rem;font-weight:200;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;transition:color .2s}.ds-sessao:hover strong,.ds-sessao:active strong{color:var(--cor)}.ds-sessao:focus-visible{outline:2px solid var(--texto);outline-offset:3px}"
+    },
+    {
+      "name": "Ingresso",
+      "kind": "card",
+      "refersTo": "ingresso",
+      "description": "Única superfície clara, com picote entre dados e código.",
+      "html": "<article class=\"ds-ingresso\"><div><h3>Duna: Parte 2</h3><dl><dt>Poltrona</dt><dd>G6</dd></dl></div><div class=\"ds-codigo\"><strong>A1B2C3</strong><p>Ingresso de demonstração, sem valor de entrada.</p></div></article>",
+      "css": ".ds-ingresso{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;display:grid;grid-template-columns:1fr auto;overflow:hidden;border-radius:14px;background:var(--texto);color:#000}.ds-ingresso>div{padding:1.75rem}.ds-ingresso h3{margin:0;font-size:2rem;font-weight:200;letter-spacing:-.04em;line-height:1}.ds-ingresso dl{margin:1.75rem 0 0}.ds-ingresso dt{color:#5c5851}.ds-ingresso dd{margin:0;font-size:1.125rem;font-weight:500}.ds-ingresso .ds-codigo{box-sizing:border-box;width:14rem;border-left:2px dashed #a9a49a;text-align:center}.ds-codigo strong{font-size:1.25rem;font-weight:500;letter-spacing:.08em}.ds-codigo p{margin:.5rem 0 0;color:#5c5851;font-size:.875rem;line-height:1.35}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Sala Escura",
+    "overview": "O Lume se comporta como uma sala antes da Sessão: tudo é preto e a luz vem do filme. A interface usa cinzas quentes e tipografia fina; imagem e cor ficam com o filme em destaque.\n\nCada filme tem uma cor própria, que tinge botões, seleção, Poltronas escolhidas e a luz da Sala 3D. No catálogo, os pôsteres ficam em preto e branco até um deles ser apontado.\n\nO Ingresso é a única superfície clara: um papel impresso ao fim de um percurso escuro.",
+    "keyCharacteristics": [
+      "Fundo preto absoluto, sem painéis nem cartões ao redor do conteúdo.",
+      "Uma cor de filme por página, aplicada pela variável `--cor`.",
+      "Uma só família, fina nos tamanhos grandes.",
+      "Controles compactos em cinza-carvão, com cantos curtos.",
+      "Movimento ligado à escolha: o pôster abre, a imagem enche a tela, a câmera senta na Poltrona."
+    ],
+    "rules": [
+      {
+        "name": "Regra da Cor do Filme",
+        "body": "O destaque sempre vem de `--cor`. As únicas cores fora dela são o azul de acessibilidade e o vermelho de erro.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra do Texto Preto",
+        "body": "Sobre a Cor do Filme, o texto é sempre preto; toda cor nova de filme precisa ser clara o bastante para isso.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra do Traço Fino",
+        "body": "Peso 200 em títulos e números grandes, 300 nos médios e 400 ou mais no texto corrido.",
+        "section": "typography"
+      },
+      {
+        "name": "Regra dos Números Alinhados",
+        "body": "Horários, datas e preços usam `tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "Regra do Escuro Plano",
+        "body": "`box-shadow` serve apenas como contorno interno de seleção, nunca para fazer algo flutuar.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar `var(--cor)` em todo destaque e definir a cor nova em `src/domain/filmes.ts`.",
+      "**Do** manter texto preto sobre a Cor do Filme.",
+      "**Do** acompanhar a cor da Poltrona com forma, ícone, peso ou texto no mapa.",
+      "**Do** usar 6px em controles e reservar 14px para o Ingresso.",
+      "**Do** usar `cubic-bezier(0.16, 1, 0.3, 1)` nas mudanças de forma e trocar sem animação quando o sistema pedir movimento reduzido."
+    ],
+    "donts": [
+      "**Don't** mostrar dois filmes em cor ao mesmo tempo no catálogo.",
+      "**Don't** usar sombra projetada para separar superfícies; troque o tom.",
+      "**Don't** pôr listas de Sessões ou de Ingressos dentro de cartões; use linhas de 1px.",
+      "**Don't** introduzir uma segunda família tipográfica nem engrossar títulos grandes.",
+      "**Don't** usar fundo claro fora do Ingresso e dos botões no neutro Papel."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "a6ba21a8387432811615e61d3c7963edbe315df3e6fdacd5c12e82cd603f6117"
+  }
+}
