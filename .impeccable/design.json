@@ -202,31 +202,31 @@
       "poltrona-comum": {
         "role": "state",
         "displayName": "Poltrona comum",
-        "canonical": "#5c5751",
+        "canonical": "#a8324a",
         "tonalRamp": [
-          "oklch(15% 0.005 73)",
-          "oklch(26% 0.008 73)",
-          "oklch(38% 0.010 73)",
-          "oklch(49% 0.012 73)",
-          "oklch(61% 0.012 73)",
-          "oklch(72% 0.010 73)",
-          "oklch(84% 0.006 73)",
-          "oklch(95% 0.003 73)"
+          "oklch(15% 0.061 13)",
+          "oklch(26% 0.100 13)",
+          "oklch(38% 0.130 13)",
+          "oklch(49% 0.154 13)",
+          "oklch(61% 0.146 13)",
+          "oklch(72% 0.107 13)",
+          "oklch(84% 0.061 13)",
+          "oklch(95% 0.023 13)"
         ]
       },
       "poltrona-premium": {
         "role": "state",
         "displayName": "Poltrona premium",
-        "canonical": "#aaa298",
+        "canonical": "#b94059",
         "tonalRamp": [
-          "oklch(15% 0.008 74)",
-          "oklch(26% 0.012 74)",
-          "oklch(38% 0.015 74)",
-          "oklch(49% 0.017 74)",
-          "oklch(61% 0.017 74)",
-          "oklch(72% 0.014 74)",
-          "oklch(84% 0.009 74)",
-          "oklch(95% 0.004 74)"
+          "oklch(15% 0.062 12)",
+          "oklch(26% 0.102 12)",
+          "oklch(38% 0.133 12)",
+          "oklch(49% 0.156 12)",
+          "oklch(61% 0.148 12)",
+          "oklch(72% 0.109 12)",
+          "oklch(84% 0.062 12)",
+          "oklch(95% 0.023 12)"
         ]
       },
       "poltrona-cadeirante": {
@@ -456,7 +456,7 @@
       "refersTo": "poltrona",
       "description": "Comum, premium, escolhida e ocupada, distintas também pela forma.",
       "html": "<div class=\"ds-fileira\"><button>1</button><button class=\"ds-premium\">2</button><button class=\"ds-escolhida\" aria-pressed=\"true\">3</button><button class=\"ds-ocupada\" aria-disabled=\"true\" aria-label=\"4, ocupada\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>",
-      "css": ".ds-fileira{display:flex;gap:5px}.ds-fileira button{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;position:relative;box-sizing:border-box;display:grid;place-items:center;width:2.2rem;height:2.2rem;padding:0;border:1px solid transparent;border-radius:6px 6px 4px 4px;background:#5c5751;color:var(--texto);font-size:.875rem;cursor:pointer}.ds-fileira .ds-premium{background:#aaa298;color:#000}.ds-fileira .ds-premium::before{content:\"\";position:absolute;top:3px;width:45%;height:3px;border-radius:2px;background:#000}.ds-fileira .ds-escolhida{background:var(--cor);color:#000;border-color:var(--cor);box-shadow:inset 0 0 0 2px #000;font-weight:700}.ds-fileira .ds-ocupada{background:#000;border-color:var(--linha);color:#77736c;cursor:not-allowed}.ds-fileira button:not([aria-disabled=true]):hover,.ds-fileira button:not([aria-disabled=true]):active{filter:brightness(1.25)}.ds-fileira button:focus-visible{outline:2px solid var(--texto);outline-offset:3px}"
+      "css": ".ds-fileira{display:flex;gap:5px}.ds-fileira button{font:400 1rem/1.5 \"Hanken Grotesk Variable\",sans-serif;position:relative;box-sizing:border-box;display:grid;place-items:center;width:2.2rem;height:2.2rem;padding:0;border:1px solid transparent;border-radius:6px 6px 4px 4px;background:#a8324a;color:#f2f0ec;font-size:.875rem;cursor:pointer}.ds-fileira .ds-premium{background:#b94059;color:#f2f0ec}.ds-fileira .ds-premium::before{content:\"\";position:absolute;top:3px;width:60%;height:4px;border-radius:2px;background:#f2f0ec}.ds-fileira .ds-escolhida{background:var(--cor);color:#000;border-color:var(--cor);box-shadow:inset 0 0 0 2px #000;font-weight:700}.ds-fileira .ds-ocupada{background:#000;border-color:var(--linha);color:#77736c;cursor:not-allowed}.ds-fileira button:not([aria-disabled=true]):hover,.ds-fileira button:not([aria-disabled=true]):active{filter:brightness(1.25)}.ds-fileira button:focus-visible{outline:2px solid var(--texto);outline-offset:3px}"
     },
     {
       "name": "Linha de Sessão",

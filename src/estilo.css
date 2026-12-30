@@ -677,16 +677,28 @@ h2 {
   gap: 0.45rem;
   background: none;
 }
-.tipos .t-premium::before {
-  box-shadow: inset 0 3px 0 #000;
-}
-.tipos li::before {
-  content: '';
-  width: 0.8rem;
-  height: 0.8rem;
+.tipos li::before,
+.tipos .icone {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
   border-radius: 3px;
   background: var(--poltrona);
   border: 1px solid var(--borda, transparent);
+}
+.tipos li:not(:has(.icone))::before {
+  content: '';
+}
+.tipos .icone {
+  color: var(--numero);
+}
+.tipos .t-premium::before {
+  background: linear-gradient(var(--apoio) 0 0) center 2px / 60% 3px no-repeat var(--poltrona);
+}
+/* Na sala 3D, a ocupada é uma poltrona escura, sem o X do mapa, nos dois temas. */
+.palco.em-3d ~ footer .t-ocupada {
+  --poltrona: #2a2624;
+  --numero: transparent;
 }
 .recado {
   grid-row: 2;
@@ -703,6 +715,8 @@ h2 {
 /* Recado e escolhidas dividem a mesma linha: com poltronas escolhidas, o recado sobe para o palco. */
 .recado.sobre-o-palco {
   position: absolute;
+  /* Fora da linha da grade, a posição conta a partir do rodapé inteiro, e não por cima da legenda. */
+  grid-area: auto;
   bottom: 100%;
   left: var(--margem);
   padding: 0.35rem 0.7rem;
@@ -757,16 +771,20 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.t-comum,
-.t-acompanhante {
-  --poltrona: #5c5751;
-}
-.t-acompanhante {
-  --borda: #7fa6d6;
+/* Os tons da sala 3D como aparecem sob a luz dela; servem aos dois temas. */
+.t-comum {
+  --poltrona: #a8324a;
+  --numero: #f2f0ec;
 }
 .t-premium {
-  --poltrona: #aaa298;
-  --numero: #000;
+  --poltrona: #b94059;
+  --numero: #f2f0ec;
+  --apoio: #f2f0ec;
+}
+.t-acompanhante {
+  --poltrona: #274873;
+  --borda: #7fa6d6;
+  --numero: #f2f0ec;
 }
 .t-cadeirante {
   --poltrona: #35649f;
@@ -780,17 +798,6 @@ h2 {
   --poltrona: var(--fundo);
   --borda: var(--linha);
   --numero: #77736c;
-}
-
-/* Como na sala 3D, a premium é mais clara que a comum. */
-[data-tema='claro'] :is(.t-comum, .t-acompanhante) {
-  --poltrona: #968e82;
-}
-[data-tema='claro'] .t-acompanhante {
-  --borda: #24497a;
-}
-[data-tema='claro'] .t-premium {
-  --poltrona: #cfc8bc;
 }
 
 .mapa {
@@ -846,15 +853,15 @@ h2 {
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
-/* O encosto marcado distingue a premium sem depender da cor. */
+/* O apoio de cabeça distingue a premium sem depender da cor. */
 .fileira .t-premium::before {
   content: '';
   position: absolute;
   top: 3px;
-  width: 45%;
-  height: 3px;
+  width: 60%;
+  height: 4px;
   border-radius: 2px;
-  background: #000;
+  background: var(--apoio);
 }
 .fileira button:not([aria-disabled='true']):hover {
   filter: brightness(1.25);

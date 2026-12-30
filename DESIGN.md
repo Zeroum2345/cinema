@@ -15,8 +15,8 @@ colors:
   filme-aranhaverso: "#ff8f85"
   filme-ainda-estou-aqui: "#86c9e0"
   palavra: "#2b2a28"
-  poltrona-comum: "#5c5751"
-  poltrona-premium: "#aaa298"
+  poltrona-comum: "#a8324a"
+  poltrona-premium: "#b94059"
   poltrona-cadeirante: "#35649f"
   poltrona-acompanhante-borda: "#7fa6d6"
   poltrona-ocupada-numero: "#77736c"
@@ -171,18 +171,22 @@ O tema segue o aparelho até a pessoa trocar no botão do menu (`src/tema.ts`). 
 - **Fundo** (#f4f2ee), **texto** (#0b0a0a), **apoio** (#5f5b55; 6,0:1 no fundo e 5,1:1 nos controles), **controles** (#e4e0d9), **linhas** (#bdb7ad), **palavra gigante** (#e2ddd5) e **Ingresso** (#fff).
 - **Sempre escuros:** pôster em tela cheia, trailer e sala 3D.
 - **Traço** (`--traco`): a Cor do Filme em contornos e linhas, misturada com 45% de preto no claro (de 4,3:1 a 5,6:1). Preenchimentos continuam com `--cor`.
-- **Poltronas no mapa:** comum #968e82 e premium #cfc8bc.
+- **Poltronas:** as mesmas cores nos dois temas.
 
 ### Poltronas e estado
 
-- **Comum** (#5c5751) e **Premium** (#aaa298), que também tem um encosto marcado.
-- **Cadeira de rodas** (#35649f), com ícone; **Acompanhante** usa o tom comum com borda azul tracejada (#7fa6d6); na sala 3D, a poltrona é cinza-azulada (#5f7391).
-- **Ocupada**: preto, borda Grafite e um X (#77736c).
+Legenda e mapa usam os tons da sala 3D como aparecem sob a luz dela. Na cena, as cores de base são mais escuras e ficam em `CORES`, em `Sala3D.tsx`.
+
+- **Comum**, em vinho (#a8324a), e **Premium**, um pouco mais clara (#b94059) e com o apoio de cabeça marcado em Papel. Números em Papel: 5,7:1 e 4,7:1.
+- **Cadeira de rodas** (#35649f), com ícone; **Acompanhante** em azul-escuro (#274873), com borda tracejada (#7fa6d6). No 3D, os dois lugares têm a mesma moldura no piso.
+- **Escolhida**: Cor do Filme. No 3D ela também brilha mais que a luz da sala permitiria, para o coral do Aranhaverso não se perder no vinho.
+- **Apontada**: a própria cor, mais clara.
+- **Ocupada**: no mapa, a cor do fundo, com borda de linha e um X (#77736c); no 3D, uma poltrona quase preta.
 - **Erro** (#4a1414): fundo da mensagem de falha na compra, com texto Papel.
 
 ### Named Rules
 
-**Regra da Cor do Filme.** O destaque sempre vem de `--cor`. As únicas cores fora dela são o azul de acessibilidade e o vermelho de erro.
+**Regra da Cor do Filme.** O destaque sempre vem de `--cor`. As únicas cores fora dela são o vinho das Poltronas, o azul de acessibilidade e o vermelho de erro.
 
 **Regra do Texto Preto.** Sobre a Cor do Filme, o texto é sempre preto; toda cor nova de filme precisa ser clara o bastante para isso.
 

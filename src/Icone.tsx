@@ -1,4 +1,4 @@
-const TRACOS = {
+export const TRACOS = {
   play: 'M8 5.5v13l10.5-6.5z',
   fechar: 'M6 6l12 12M18 6L6 18',
   sol: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.6 5.6l1.3 1.3M17.1 17.1l1.3 1.3M5.6 18.4l1.3-1.3M17.1 6.9l1.3-1.3',

@@ -146,10 +146,16 @@ export function Poltronas({ sessao, daUrl }: { sessao: Sessao; daUrl: string[] }
         <ul className="tipos" aria-label="Legenda">
           <li className="t-comum">Comum {reais(INTEIRA.comum)}</li>
           <li className="t-premium">Premium {reais(INTEIRA.premium)}</li>
-          <li className="t-cadeirante">Cadeira de rodas</li>
+          <li className="t-cadeirante">
+            <Icone nome="cadeira" />
+            Cadeira de rodas
+          </li>
           <li className="t-acompanhante">Acompanhante</li>
           <li className="t-escolhida">Sua escolha</li>
-          <li className="t-ocupada">Ocupada</li>
+          <li className="t-ocupada">
+            <Icone nome="fechar" />
+            Ocupada
+          </li>
         </ul>
         {/* Só o aviso é anunciado: a dica repete o que o leitor de tela já lê na própria poltrona. */}
         <p className={`recado${aviso || dica ? '' : ' vazio'}${escolhidas.length ? ' sobre-o-palco' : ''}`}>

@@ -1,13 +1,13 @@
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { acharPoltrona } from '../domain/compra.ts'
 import { imagemDoFilme, type Filme } from '../domain/filmes.ts'
 import { DEGRAU, PASSO_FILEIRA, type Poltrona, type Sala } from '../domain/salas.ts'
+import { TRACOS } from '../Icone.tsx'
 import { movimentoReduzido } from '../rota.ts'
+import { criarEspaco, criarMarcacao, criarPiso, criarPoltrona, criarVeludo } from './poltrona.ts'
 
 type Props = {
   sala: Sala
@@ -21,16 +21,31 @@ type Props = {
 }
 
 // Tons médios e escuros: a escolhida, na cor clara do filme, é sempre a mais luminosa da sala.
-const CORES = { comum: '#6b665f', premium: '#8c857b', acompanhante: '#5f7391', cadeirante: '#3f74b8', ocupada: '#1d1b1a' }
+// A legenda e o mapa usam estes tons como aparecem sob a luz da sala (`.t-*` em estilo.css).
+const CORES = { comum: '#651526', premium: '#8c2839', acompanhante: '#34517f', cadeirante: '#6ba3f2', ocupada: '#1d1b1a' }
+// Acima de 1, a cor passa do que a luz da sala permitiria: a escolhida parece acesa, e a apontada clareia sem mudar de tom.
+const BRILHO = { escolhida: 1.5, apontada: 2.6 }
+const TOQUE = matchMedia('(pointer: coarse)').matches
 const ALTURA_DOS_OLHOS = 1.18
 
 export default function Sala3D(props: Props) {
   const { sala, filme, visao, apontada, ocupadas } = props
-  const [poltronas, espacos] = useMemo(
-    () => [sala.poltronas.filter((p) => p.tipo !== 'cadeirante'), sala.poltronas.filter((p) => p.tipo === 'cadeirante')],
-    [sala],
+  const lugares = useMemo(() => {
+    const de = (...tipos: Poltrona['tipo'][]) => sala.poltronas.filter((p) => tipos.includes(p.tipo))
+    return { comuns: de('comum', 'acompanhante'), premium: de('premium'), espacos: de('cadeirante'), acompanhantes: de('acompanhante') }
+  }, [sala])
+  const { comum, premium, espaco, piso, veludo, comSimbolo, semSimbolo } = useMemo(
+    () => ({
+      comum: criarPoltrona({ leve: TOQUE }),
+      premium: criarPoltrona({ premium: true, leve: TOQUE }),
+      espaco: criarEspaco(),
+      piso: criarPiso(),
+      veludo: criarVeludo(),
+      comSimbolo: criarMarcacao(TRACOS.cadeira),
+      semSimbolo: criarMarcacao(),
+    }),
+    [],
   )
-  const [formaPoltrona, formaEspaco] = useMemo(() => [criarPoltrona(), new RoundedBoxGeometry(0.56, 0.05, 0.9, 2, 0.02)], [])
   // O Canvas espera o navegador avisar o tamanho do palco, o que pode atrasar até a primeira interação.
   useEffect(() => void dispatchEvent(new Event('resize')), [])
 
@@ -43,7 +58,7 @@ export default function Sala3D(props: Props) {
       aria-label="Sala em 3D. Para escolher poltronas pelo teclado, use o modo Mapa."
       style={{ cursor: clicavel ? 'pointer' : 'grab' }}
     >
-      <Canvas frameloop="demand" dpr={[1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2]} camera={{ near: 0.05, far: 80 }}>
+      <Canvas frameloop="demand" dpr={[1, TOQUE ? 1.5 : 2]} camera={{ near: 0.05, far: 80 }}>
         <color attach="background" args={['#0b0a0a']} />
         <ambientLight intensity={0.9} />
         <directionalLight position={[2, 9, 14]} intensity={1.5} color="#ffe9cf" />
@@ -56,47 +71,67 @@ export default function Sala3D(props: Props) {
         />
         <Ambiente sala={sala} />
         <Tela sala={sala} filme={filme} />
-        <Lote {...props} poltronas={poltronas} forma={formaPoltrona} />
-        <Lote {...props} poltronas={espacos} forma={formaEspaco} />
+        {[
+          { poltronas: lugares.comuns, forma: comum },
+          { poltronas: lugares.premium, forma: premium },
+        ].map(({ poltronas, forma }, i) => (
+          <Lote key={i} {...props} poltronas={poltronas} forma={forma.estofado} estrutura={forma.estrutura}>
+            <meshPhysicalMaterial
+              vertexColors
+              map={veludo}
+              bumpMap={veludo}
+              bumpScale={1.5}
+              roughness={0.95}
+              sheen={1}
+              sheenRoughness={0.45}
+              sheenColor="#6b5a58"
+            />
+          </Lote>
+        ))}
+        <Lote {...props} poltronas={lugares.espacos} forma={espaco.marcas} estrutura={espaco.suporte}>
+          <meshStandardMaterial map={comSimbolo} roughness={0.8} />
+        </Lote>
+        {/* A mesma marcação sob o acompanhante mostra que os dois lugares formam um par. */}
+        <Lote {...props} poltronas={lugares.acompanhantes} forma={piso}>
+          <meshStandardMaterial map={semSimbolo} roughness={0.8} />
+        </Lote>
         <Camera sala={sala} visao={visao} />
       </Canvas>
     </div>
   )
 }
 
-function criarPoltrona() {
-  const bloco = (l: number, a: number, p: number, x: number, y: number, z: number, inclinacao = 0) =>
-    new RoundedBoxGeometry(l, a, p, 2, 0.03).rotateX(inclinacao).translate(x, y, z)
-  return mergeGeometries([
-    bloco(0.46, 0.14, 0.46, 0, 0.42, -0.02),
-    bloco(0.48, 0.66, 0.12, 0, 0.74, 0.25, 0.14),
-    bloco(0.05, 0.3, 0.42, -0.265, 0.48, 0),
-    bloco(0.05, 0.3, 0.42, 0.265, 0.48, 0),
-    bloco(0.34, 0.34, 0.3, 0, 0.18, 0.04),
-  ])!
-}
-
 /** Todas as poltronas de uma mesma forma, desenhadas de uma só vez. */
-function Lote({ poltronas, forma, filme, ocupadas, selecao, apontada, onEscolher, onApontar }: Props & {
+function Lote({ poltronas, forma, filme, ocupadas, selecao, apontada, onEscolher, onApontar, estrutura, children }: Props & {
   poltronas: Poltrona[]
   forma: THREE.BufferGeometry
+  /** Parte que não muda de cor. */
+  estrutura?: THREE.BufferGeometry
+  /** Material da forma. */
+  children: ReactNode
 }) {
   const malha = useRef<THREE.InstancedMesh>(null)
+  const malhaDaEstrutura = useRef<THREE.InstancedMesh>(null)
   const invalidate = useThree((s) => s.invalidate)
 
   useLayoutEffect(() => {
     const m = new THREE.Matrix4()
-    poltronas.forEach((p, i) => malha.current!.setMatrixAt(i, m.makeTranslation(...p.posicao)))
-    malha.current!.instanceMatrix.needsUpdate = true
-    malha.current!.computeBoundingSphere()
+    for (const { current } of [malha, malhaDaEstrutura]) {
+      if (!current) continue
+      poltronas.forEach((p, i) => current.setMatrixAt(i, m.makeTranslation(...p.posicao)))
+      current.instanceMatrix.needsUpdate = true
+      current.computeBoundingSphere()
+    }
   }, [poltronas])
 
   useLayoutEffect(() => {
     const cor = new THREE.Color()
     poltronas.forEach((p, i) => {
       const ocupada = ocupadas.has(p.id)
-      cor.set(ocupada ? CORES.ocupada : selecao.includes(p.id) ? filme.cor : CORES[p.tipo])
-      if (p.id === apontada && !ocupada) cor.lerp(new THREE.Color('#ffffff'), 0.45)
+      const escolhida = selecao.includes(p.id)
+      cor.set(ocupada ? CORES.ocupada : escolhida ? filme.cor : CORES[p.tipo])
+      if (escolhida) cor.multiplyScalar(BRILHO.escolhida)
+      else if (p.id === apontada && !ocupada) cor.multiplyScalar(BRILHO.apontada)
       malha.current!.setColorAt(i, cor)
     })
     malha.current!.instanceColor!.needsUpdate = true
@@ -107,20 +142,26 @@ function Lote({ poltronas, forma, filme, ocupadas, selecao, apontada, onEscolher
     e.stopPropagation()
     return poltronas[e.instanceId!]
   }
+  const eventos = {
+    // Arrastar para girar também termina em clique; só conta o que quase não se moveu.
+    onClick: (e: ThreeEvent<MouseEvent>) => e.delta < 5 && onEscolher(alvo(e)),
+    onPointerMove: (e: ThreeEvent<PointerEvent>) => {
+      const p = alvo(e)
+      if (p.id !== apontada) onApontar(p)
+    },
+    onPointerOut: () => onApontar(null),
+  }
   return (
-    <instancedMesh
-      ref={malha}
-      args={[forma, undefined, poltronas.length]}
-      // Arrastar para girar também termina em clique; só conta o que quase não se moveu.
-      onClick={(e) => e.delta < 5 && onEscolher(alvo(e))}
-      onPointerMove={(e) => {
-        const p = alvo(e)
-        if (p.id !== apontada) onApontar(p)
-      }}
-      onPointerOut={() => onApontar(null)}
-    >
-      <meshStandardMaterial roughness={0.8} />
-    </instancedMesh>
+    <>
+      <instancedMesh ref={malha} args={[forma, undefined, poltronas.length]} {...eventos}>
+        {children}
+      </instancedMesh>
+      {estrutura && (
+        <instancedMesh ref={malhaDaEstrutura} args={[estrutura, undefined, poltronas.length]} {...eventos}>
+          <meshStandardMaterial color="#1c1a1a" roughness={0.45} />
+        </instancedMesh>
+      )}
+    </>
   )
 }
 
