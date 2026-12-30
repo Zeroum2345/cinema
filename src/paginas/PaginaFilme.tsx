@@ -16,8 +16,8 @@ export function PaginaFilme({ filme }: { filme: Filme }) {
     <main>
       <section className="cartaz">
         <Poster filme={filme} />
-        {/* U+2060 impede a quebra de linha no hífen de Homem-Aranha. */}
-        <h1 tabIndex={-1}>{filme.titulo.replaceAll('-', '\u2060-\u2060')}</h1>
+        {/* A palavra com hífen (Homem-Aranha) vira um bloco: só se divide quando não cabe inteira na linha. */}
+        <h1 tabIndex={-1}>{filme.titulo.split(/(\S*-\S*)/).map((parte, i) => (i % 2 ? <span key={i}>{parte}</span> : parte))}</h1>
         <p className="sinopse">{filme.sinopse}</p>
         <button
           className="play"

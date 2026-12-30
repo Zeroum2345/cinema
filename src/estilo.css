@@ -424,6 +424,9 @@ h2 {
   font-size: clamp(2.75rem, 6vw, 6.5rem);
   font-weight: 300;
 }
+.cartaz h1 span {
+  display: inline-block;
+}
 .play {
   position: absolute;
   inset: 0;
@@ -1104,9 +1107,19 @@ h2 {
     grid-template: 'titulo' 1fr 'ficha' auto 'acao' auto / minmax(0, 1fr);
     padding-bottom: 5.75rem;
   }
-  /* A ficha cai sobre o letreiro do pôster: aqui a base escurece antes. */
+  /* O fundo acompanha a altura da ficha, que em tela baixa sobe até a parte clara do pôster. */
+  .ficha {
+    position: relative;
+  }
+  .ficha::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -4rem calc(var(--margem) * -1) -1.5rem;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--fundo) 80%, transparent) 4rem);
+  }
   .cartaz::before {
-    background: linear-gradient(color-mix(in srgb, var(--fundo) 75%, transparent), color-mix(in srgb, var(--fundo) 50%, transparent) 16%, transparent 32%, transparent 48%, color-mix(in srgb, var(--fundo) 85%, transparent) 66%, var(--fundo) 84%);
+    background: linear-gradient(color-mix(in srgb, var(--fundo) 75%, transparent), color-mix(in srgb, var(--fundo) 50%, transparent) 26%, transparent 44%, transparent 48%, color-mix(in srgb, var(--fundo) 85%, transparent) 66%, var(--fundo) 84%);
   }
   .cartaz .botao {
     place-self: stretch;
