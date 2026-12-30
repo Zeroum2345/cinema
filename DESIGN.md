@@ -135,7 +135,7 @@ O Lume se comporta como uma sala antes da Sessão: tudo é quase preto e a luz v
 
 Cada filme tem uma cor própria, que tinge botões, seleção, Poltronas escolhidas e a luz da Sala 3D. No catálogo, os pôsteres ficam em preto e branco até um deles ser apontado.
 
-O Ingresso é a única superfície clara: um papel impresso ao fim de um percurso escuro.
+No tema escuro, o Ingresso é a única superfície clara: um papel impresso ao fim de um percurso escuro.
 
 **Key Characteristics:**
 
@@ -163,6 +163,15 @@ Preto e cinzas quentes, com um único destaque claro trocado a cada filme.
 - **Grafite** (#45423e): controle apontado ou atual, borda de opção e de Poltrona ocupada.
 - **Palavra** (#2b2a28): apenas a palavra gigante do catálogo, decorativa e oculta para leitores de tela.
 - **Tons do Ingresso**: rótulos (#5c5851) e picote (#a9a49a), só sobre Papel.
+
+### Tema claro
+
+O tema segue o aparelho até a pessoa trocar no botão do menu (`src/tema.ts`). O claro redefine as variáveis neutras em `:root[data-tema='claro']`:
+
+- **Fundo** (#f4f2ee), **texto** (#0b0a0a), **apoio** (#5f5b55; 6,0:1 no fundo e 5,1:1 nos controles), **controles** (#e4e0d9), **linhas** (#bdb7ad), **palavra gigante** (#e2ddd5) e **Ingresso** (#fff).
+- **Sempre escuros:** pôster em tela cheia, trailer e sala 3D.
+- **Traço** (`--traco`): a Cor do Filme em contornos e linhas, misturada com 45% de preto no claro (de 4,3:1 a 5,6:1). Preenchimentos continuam com `--cor`.
+- **Poltronas no mapa:** comum #968e82 e premium #cfc8bc.
 
 ### Poltronas e estado
 
@@ -298,4 +307,4 @@ Papel claro com pôster à esquerda, dados no centro e código QR à direita, se
 - **Don't** usar sombra projetada para separar superfícies; troque o tom.
 - **Don't** pôr listas de Sessões ou de Ingressos dentro de cartões; use linhas de 1px.
 - **Don't** usar a fonte da abertura em outro lugar nem engrossar títulos grandes.
-- **Don't** usar fundo claro fora do Ingresso e dos botões no neutro Papel.
+- **Don't** usar fundo claro, no tema escuro, fora do Ingresso e dos botões no neutro Papel.

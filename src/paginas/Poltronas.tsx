@@ -110,7 +110,7 @@ export function Poltronas({ sessao, daUrl }: { sessao: Sessao; daUrl: string[] }
         )}
       </header>
 
-      <div className="palco">
+      <div className={em3D ? 'palco em-3d' : 'palco'}>
         {em3D ? (
           <ErroViraReserva
             reserva={mapa}

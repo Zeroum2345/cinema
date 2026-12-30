@@ -36,7 +36,7 @@ Computador primeiro para o 3D, simplificado no celular. Um único cinema, 8 sala
 ## Brand Commitments
 
 - Nome: Lume.
-- Fundo quase preto, minimalismo e fonte fina (Hanken Grotesk).
+- Fundo quase preto no tema escuro e quase branco no claro, conforme o aparelho; minimalismo e fonte fina (Hanken Grotesk).
 - Referência fixada pelo usuário: https://dribbble.com/shots/23848918-IMDB-Redesign-featuring-Dune-Part-2-Media-App
 - Pôsteres em preto e branco que ganham cor sob o cursor; o clique abre o filme em tela cheia, com play central levemente transparente.
 

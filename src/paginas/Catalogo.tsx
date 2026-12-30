@@ -48,7 +48,6 @@ export function Catalogo() {
         className="catalogo"
         tabIndex={-1}
         aria-label="Filmes em cartaz"
-        style={ativo && ({ '--cor': ativo.cor } as CSSProperties)}
       >
       <p className="palavra" aria-hidden="true" style={{ '--letras': palavra.length } as CSSProperties}>
         {palavra}

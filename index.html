@@ -6,6 +6,16 @@
     <meta name="theme-color" content="#0b0a0a" />
     <meta name="description" content="Lume: escolha o filme, a sessão e veja a tela da sua poltrona antes de comprar." />
     <link rel="icon" type="image/svg+xml" href="pipoca.svg" />
+    <script>
+      // Antes da primeira pintura, para a página não piscar no tema errado.
+      {
+        let tema
+        try {
+          tema = localStorage.getItem('lume.tema')
+        } catch {}
+        document.documentElement.dataset.tema = tema ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro')
+      }
+    </script>
     <title>Lume</title>
   </head>
   <body>

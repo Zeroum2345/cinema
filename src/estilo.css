@@ -1,14 +1,41 @@
 :root {
+  --cor: var(--texto);
+  --sobre-cor: var(--fundo);
+  --margem: clamp(1rem, 3vw, 2.75rem);
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  accent-color: var(--cor);
+}
+/* O pôster em tela cheia, o trailer e a sala 3D são escuros nos dois temas. */
+:root,
+.cartaz,
+.trailer,
+.palco.em-3d {
   --fundo: #0b0a0a;
   --texto: #f2f0ec;
   --apagado: #a3a09a;
   --superficie: #1f1d1b;
   --linha: #45423e;
-  --cor: #f2f0ec;
-  --margem: clamp(1rem, 3vw, 2.75rem);
-  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --palavra: #2b2a28;
+  --papel: #f2f0ec;
+  color: var(--texto);
   color-scheme: dark;
-  accent-color: var(--cor);
+}
+:root[data-tema='claro'] {
+  --fundo: #f4f2ee;
+  --texto: #0b0a0a;
+  --apagado: #5f5b55;
+  --superficie: #e4e0d9;
+  --linha: #bdb7ad;
+  --palavra: #e2ddd5;
+  --papel: #fff;
+  color-scheme: light;
+}
+/* A cor do filme em linhas e contornos: no claro, escurece para continuar visível. */
+.app {
+  --traco: var(--cor);
+}
+[data-tema='claro'] .app {
+  --traco: color-mix(in srgb, var(--cor) 55%, #000);
 }
 
 *,
@@ -35,7 +62,6 @@ html {
 }
 
 body {
-  color: var(--texto);
   font: 400 1rem/1.5 'Hanken Grotesk Variable', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -87,7 +113,7 @@ h2 {
 }
 ::selection {
   background: var(--cor);
-  color: #000;
+  color: var(--sobre-cor);
 }
 
 .so-leitor {
@@ -115,7 +141,7 @@ h2 {
   padding: 0.8rem 1.4rem;
   border-radius: 6px;
   background: var(--cor);
-  color: #000;
+  color: var(--sobre-cor);
   font-weight: 500;
   text-align: center;
   white-space: nowrap;
@@ -161,7 +187,8 @@ h2 {
   gap: 4px;
   view-transition-name: menu;
 }
-.menu a {
+.menu a,
+.menu button {
   padding: 0.7rem 1.1rem;
   border-radius: 6px;
   background: var(--superficie);
@@ -170,7 +197,8 @@ h2 {
     color 0.2s,
     background 0.4s;
 }
-.menu a:hover {
+.menu a:hover,
+.menu button:hover {
   color: var(--texto);
 }
 .menu a[aria-current] {
@@ -193,6 +221,10 @@ h2 {
   top: clamp(0.75rem, 1.4vw, 1.75rem);
   left: var(--margem);
   height: 1.9rem;
+  color: #f2f0ec;
+}
+[data-tema='claro'] .logo {
+  filter: invert(1);
 }
 /* As duas linhas têm a mesma largura; o contraste fica todo no peso. */
 .abertura h1,
@@ -238,6 +270,10 @@ h2 {
   .abertura .botao {
     margin-top: calc(var(--corpo) * 0.85);
   }
+}
+/* A foto se desfaz em preto na base; no claro isso viraria uma mancha, então ela termina em corte reto. */
+[data-tema='claro'] .abertura img {
+  clip-path: inset(0 0 12.4%);
 }
 @keyframes encorpar {
   from {
@@ -298,7 +334,7 @@ h2 {
   line-height: 0.95;
   text-align: center;
   white-space: nowrap;
-  color: #2b2a28;
+  color: var(--palavra);
   user-select: none;
 }
 .legenda {
@@ -482,7 +518,7 @@ h2 {
 }
 .dias button[aria-pressed='true'] {
   background: var(--linha);
-  box-shadow: inset 0 0 0 2px var(--cor);
+  box-shadow: inset 0 0 0 2px var(--traco);
 }
 .dias button[aria-pressed='true'] span {
   color: var(--texto);
@@ -514,7 +550,7 @@ h2 {
   transition: color 0.2s;
 }
 .horarios a:hover strong {
-  color: var(--cor);
+  color: var(--traco);
 }
 .encerrada strong {
   text-decoration: line-through;
@@ -597,6 +633,7 @@ h2 {
 }
 .palco {
   position: relative;
+  background: var(--fundo);
   min-height: 0;
 }
 .cena {
@@ -693,7 +730,7 @@ h2 {
   color: var(--texto);
 }
 .escolhidas button[aria-pressed='true'] {
-  color: var(--cor);
+  color: var(--traco);
 }
 .escolhidas span {
   min-width: 1.8rem;
@@ -730,6 +767,7 @@ h2 {
 }
 .t-cadeirante {
   --poltrona: #35649f;
+  --numero: #f2f0ec;
 }
 .t-escolhida {
   --poltrona: var(--cor);
@@ -739,6 +777,17 @@ h2 {
   --poltrona: var(--fundo);
   --borda: var(--linha);
   --numero: #77736c;
+}
+
+/* Como na sala 3D, a premium é mais clara que a comum. */
+[data-tema='claro'] :is(.t-comum, .t-acompanhante) {
+  --poltrona: #968e82;
+}
+[data-tema='claro'] .t-acompanhante {
+  --borda: #24497a;
+}
+[data-tema='claro'] .t-premium {
+  --poltrona: #cfc8bc;
 }
 
 .mapa {
@@ -755,7 +804,7 @@ h2 {
 }
 .mapa-tela {
   margin: 0 2rem 1rem;
-  border-bottom: 3px solid var(--cor);
+  border-bottom: 3px solid var(--traco);
   text-align: center;
   color: var(--apagado);
 }
@@ -810,7 +859,7 @@ h2 {
 .fileira button[aria-pressed='true'] {
   font-weight: 700;
   box-shadow: inset 0 0 0 2px #000;
-  border-color: var(--cor);
+  border-color: var(--traco);
 }
 .fileira button[aria-disabled='true'] {
   cursor: not-allowed;
@@ -892,11 +941,11 @@ h2 {
 }
 .item input:checked + span {
   background: var(--superficie);
-  border-color: var(--cor);
-  box-shadow: inset 0 0 0 1px var(--cor);
+  border-color: var(--traco);
+  box-shadow: inset 0 0 0 1px var(--traco);
 }
 .item input:checked + span::before {
-  border: 0.28rem solid var(--cor);
+  border: 0.28rem solid var(--traco);
 }
 .perdidas {
   margin-bottom: 1rem;
@@ -931,6 +980,7 @@ h2 {
   padding: 0.8rem 1rem;
   border-radius: 6px;
   background: #4a1414;
+  color: #f2f0ec;
 }
 
 /* ---------- Ingressos ---------- */
@@ -966,7 +1016,7 @@ h2 {
   max-width: 60rem;
   overflow: hidden;
   border-radius: 14px;
-  background: var(--texto);
+  background: var(--papel);
   color: #000;
 }
 .ingresso > .poster {

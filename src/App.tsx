@@ -7,6 +7,8 @@ import { Ingresso, ListaDeIngressos } from './paginas/Ingressos.tsx'
 import { PaginaFilme } from './paginas/PaginaFilme.tsx'
 import { Poltronas } from './paginas/Poltronas.tsx'
 import { Resumo } from './paginas/Resumo.tsx'
+import { Icone } from './Icone.tsx'
+import { useTema } from './tema.ts'
 import { irParaOsFilmes, useRota, type Rota } from './rota.ts'
 
 function escolherPagina({ partes: [area, id, etapa], poltronas }: Rota) {
@@ -68,6 +70,7 @@ export function Aviso(props: { titulo: string; children: string; destino: string
 
 export function App() {
   const rota = useRota()
+  const [tema, trocarTema] = useTema()
   const { titulo, pagina, cor, menu } = escolherPagina(rota) as {
     titulo: string
     pagina: React.ReactNode
@@ -81,7 +84,7 @@ export function App() {
 
   const area = rota.partes[0]
   return (
-    <div className="app" style={cor ? ({ '--cor': cor } as CSSProperties) : undefined}>
+    <div className="app" style={cor ? ({ '--cor': cor, '--sobre-cor': '#000' } as CSSProperties) : undefined}>
       {pagina}
       {menu && (
         <nav className="menu" aria-label="Principal">
@@ -91,6 +94,9 @@ export function App() {
           <a href="#/ingressos" aria-current={area === 'ingressos' ? 'page' : undefined}>
             Ingressos
           </a>
+          <button aria-label={tema === 'claro' ? 'Usar tema escuro' : 'Usar tema claro'} onClick={trocarTema}>
+            <Icone nome={tema === 'claro' ? 'lua' : 'sol'} />
+          </button>
         </nav>
       )}
     </div>
